@@ -94,6 +94,15 @@ pytest --cov=src/smartcart --cov-report=term-missing
 
 Deploy on Streamlit Community Cloud: see [DEPLOY.md](DEPLOY.md).
 
+## Measured Performance & Footprint (`artifacts/benchmark.json`)
+| Metric | Value |
+|---|---|
+| Total saved artifacts (`artifacts/`) | **`951.1 KB`** |
+| Cold artifact load (first unpickle incl. `sklearn`) | **`5.34 s`** (`5,336.5 ms`) |
+| Warm reload (cached/subsequent) | **`103.5 ms`** |
+| Reload peak memory | **`3.18 MB`** |
+| Scored records | **`2,054`** (`X_cluster`: `2054×28`, `X_2d`: `2054×2`) |
+
 ---
 
 ## Honest Limitations

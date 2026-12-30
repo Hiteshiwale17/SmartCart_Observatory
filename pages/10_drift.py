@@ -5,7 +5,9 @@ from __future__ import annotations
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from app_ui.components import RADAR_SWEEP_COMPONENT
 from app_ui.state import (
+    get_reduce_motion,
     get_theme_mode,
     load_configs,
     load_model_bundle,
@@ -78,7 +80,17 @@ def main() -> None:
     k3.metric("Mean PSI", f"{report['mean_psi']:.3f}")
     k4.metric("Major / Watch Features", f"{report['n_major']} / {report['n_moderate']}")
 
-    l1, l2 = st.columns([1.25, 1.0])
+    l0, l1, l2 = st.columns([0.9, 1.2, 1.0])
+    with l0:
+        RADAR_SWEEP_COMPONENT(
+            data={
+                "status": report["overall_status"],
+                "features": report["features"],
+                "theme": theme,
+                "reduceMotion": get_reduce_motion(),
+            },
+            key="drift_radar_sweep_v2",
+        )
     with l1:
         st.plotly_chart(make_drift_radar_chart(report["features"], theme=theme), use_container_width=True)
     with l2:

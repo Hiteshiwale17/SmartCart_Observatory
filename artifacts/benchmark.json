@@ -1,0 +1,18 @@
+{
+  "artifacts_total_kb": 951.1,
+  "cold_load_ms": 5336.5,
+  "warm_load_ms": 103.5,
+  "reload_peak_mb": 3.18,
+  "reload_current_mb": 0.09,
+  "rows_scored": 2054,
+  "bundle_keys": 17,
+  "x_cluster_shape": [
+    2054,
+    28
+  ],
+  "x_2d_shape": [
+    2054,
+    2
+  ],
+  "selected_model": "kmeans (k=3)"
+}

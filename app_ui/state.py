@@ -77,6 +77,25 @@ def load_model_bundle() -> dict[str, Any]:
     return joblib.load(path)
 
 
+@st.cache_resource(show_spinner=False)
+def load_whatif_pca_projector() -> dict[str, Any]:
+    """Fit and cache a 3D PCA projector once for instant What-If star placement."""
+    from sklearn.decomposition import PCA
+
+    bundle = load_model_bundle()
+    df = load_scored_customers()
+    raw_cols = bundle["numeric_cols"] + bundle["categorical_cols"]
+    X_ref = bundle["preprocessor"].transform(df[raw_cols])
+    pca_3 = PCA(n_components=3, random_state=42).fit(X_ref)
+    ref_3d = pca_3.transform(X_ref)
+    return {
+        "pca": pca_3,
+        "ref_3d": ref_3d,
+        "var_ratio": [float(v) for v in pca_3.explained_variance_ratio_],
+        "raw_cols": raw_cols,
+    }
+
+
 @st.cache_data(show_spinner=False)
 def load_configs() -> tuple[dict[str, Any], dict[str, Any]]:
     """Load features and playbooks YAML configs."""
@@ -261,6 +280,11 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
             border-radius: 14px;
             padding: 1rem 1.15rem;
             height: 100%;
+            transition: transform 180ms ease, border-color 180ms ease;
+        }}
+        .obs-card:hover {{
+            border-color: {t['accent']}88;
+            transform: translateY(-2px);
         }}
         .obs-footer {{
             margin-top: 2.2rem;

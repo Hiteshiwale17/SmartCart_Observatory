@@ -9,13 +9,14 @@ from app_ui.state import (
     load_metrics,
     load_model_bundle,
     load_scored_customers,
+    load_whatif_pca_projector,
     render_footer,
     render_page_header,
     score_single_customer,
 )
 
 from smartcart.models.explain import explain_single_customer, find_behavioural_counterfactual
-from smartcart.viz.charts import make_shap_drivers_chart
+from smartcart.viz.charts import make_galaxy_plotly_3d, make_shap_drivers_chart
 from smartcart.viz.theme import segment_color, segment_marker_char
 
 
@@ -116,6 +117,29 @@ def main() -> None:
                 for w in res["warnings"]
             )
             st.warning(f"Outside training range: {warn_lines}. Extrapolated predictions may be unreliable.")
+
+        # Project hypothetical customer star into the cached 3D Galaxy constellation
+        proj = load_whatif_pca_projector()
+        import pandas as pd
+
+        sample_idx = df.sample(n=min(550, len(df)), random_state=42).index
+        feat_row = {c: res["features"].get(c, 0.0) for c in proj["raw_cols"]}
+        X_pt = bundle["preprocessor"].transform(pd.DataFrame([feat_row]))
+        pt_3d = proj["pca"].transform(X_pt)[0]
+        plot_df = df.loc[sample_idx].copy()
+        plot_df["pca_x"] = proj["ref_3d"][sample_idx, 0]
+        plot_df["pca_y"] = proj["ref_3d"][sample_idx, 1]
+        plot_df["pca_z"] = proj["ref_3d"][sample_idx, 2]
+        with st.expander("★ See your customer star inside the 3D Constellation", expanded=True):
+            fig_fly = make_galaxy_plotly_3d(
+                plot_df,
+                proj["var_ratio"],
+                theme=theme,
+                segmented=True,
+                highlight_point=(float(pt_3d[0]), float(pt_3d[1]), float(pt_3d[2])),
+            )
+            fig_fly.update_layout(height=360)
+            st.plotly_chart(fig_fly, use_container_width=True)
 
         # SHAP drivers from surrogate tree
         drivers = explain_single_customer(
