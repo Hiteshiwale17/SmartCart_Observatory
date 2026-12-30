@@ -1,0 +1,49 @@
+# SmartCart Observatory — Segment Action Playbooks
+# Actions are matched by measured segment traits (never sensitive attributes).
+# All financial expectations are hypotheses/assumptions to test with an experiment.
+
+archetypes:
+  affluent_omnispenders:
+    title: "High-Spend Loyalists"
+    summary: "Top total spending and income with active multi-channel purchasing."
+    recommended_channel: "Catalog + Direct VIP Email"
+    primary_action: "Offer early-access bundles, curated wine/meat pairings, and tier-free perks instead of deep discounts."
+    kpi_to_watch: "Retention rate, basket margin, and catalog reorder frequency."
+    avoid: "Unnecessary blanket discounting that erodes margin."
+    experiment_idea: "A/B test curated bundle early access vs. standard promotional email on a 20% holdout."
+
+  value_browsers:
+    title: "Deal-Sensitive Browsers"
+    summary: "Lower spend and income with higher web visits and deal reliance."
+    recommended_channel: "Low-cost Email + App Push"
+    primary_action: "Use targeted low-cost coupons and entry-level bundles to convert high web browsing into orders."
+    kpi_to_watch: "Web conversion rate, cost per acquisition, and discount share."
+    avoid: "High-cost printed catalogs or broad expensive outreach."
+    experiment_idea: "Test threshold-based free shipping vs. flat discount voucher."
+
+  family_steady:
+    title: "Household Value Shoppers"
+    summary: "Larger households with moderate spending and steady store/web activity."
+    recommended_channel: "Store Flyers + Email"
+    primary_action: "Promote family-sized staples, repeat-purchase reminders, and loyalty points across store and web."
+    kpi_to_watch: "Order frequency, average basket size, and multi-category share."
+    avoid: "Luxury-only positioning misaligned with household budgets."
+    experiment_idea: "Test weekly meal-prep bundle messaging against single-item promos."
+
+  high_income_underengaged:
+    title: "Untapped High-Income"
+    summary: "Strong purchasing power paired with relatively low current spend."
+    recommended_channel: "Personalised Onboarding Email"
+    primary_action: "Diagnose friction via short survey and test high-relevance category discovery offers."
+    kpi_to_watch: "First repeat purchase, category breadth, and spend-to-income lift."
+    avoid: "Assuming disinterest means permanent churn before testing relevance."
+    experiment_idea: "Test category-discovery sample credit vs. no contact (holdout)."
+
+  established_midtier:
+    title: "Core Omnichannel Regulars"
+    summary: "Balanced spending, income, and engagement across store, web, and catalog."
+    recommended_channel: "Email + In-Store Loyalty"
+    primary_action: "Cross-sell adjacent categories (e.g., fresh/gold for wine buyers) and reward omnichannel habits."
+    kpi_to_watch: "Category cross-sell rate, recency, and repeat cadence."
+    avoid: "Over-messaging customers who already shop steadily."
+    experiment_idea: "Test personalised 'next best category' recommendation email."

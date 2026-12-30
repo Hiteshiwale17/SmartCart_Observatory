@@ -1,0 +1,15 @@
+# SmartCart Observatory — pinned production & test dependencies
+streamlit==1.69.0
+pandas==2.3.3
+numpy==2.3.4
+scikit-learn==1.8.0
+scipy==1.17.1
+joblib==1.5.3
+pydantic==2.12.3
+plotly==7.3.0
+shap==0.54.1
+fpdf2==2.9.0
+PyYAML==6.0.3
+pytest==8.4.2
+pytest-cov==7.1.0
+ruff==0.17.8

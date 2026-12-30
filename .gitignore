@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml
+
+# Local / temporary
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+notebooks/.ipynb_checkpoints/
+tmp/

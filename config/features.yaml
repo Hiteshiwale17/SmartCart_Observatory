@@ -1,0 +1,159 @@
+# SmartCart Observatory — Feature & Cleaning Configuration
+# All engineered features and column roles are declared here so nothing is hidden in code.
+
+random_seed: 42
+
+data:
+  expected_delimiter: "\t"
+  dayfirst_dates: true
+  max_upload_mb: 10
+  outlier_rules:
+    min_birth_year: 1920
+    max_income: 200000.0
+    min_income: 0.0
+    drop_duplicates_excl_id: true
+  rare_category_min_count: 10
+  education_mapping:
+    "2n Cycle": "Master"
+    "Basic": "Basic"
+    "Graduation": "Graduation"
+    "Master": "Master"
+    "PhD": "PhD"
+  marital_mapping:
+    "Married": "Partnered"
+    "Together": "Partnered"
+    "Single": "Single"
+    "Divorced": "Single"
+    "Widow": "Single"
+    "Alone": "Single"
+    "Absurd": "Other"
+    "YOLO": "Other"
+  rare_marital_fallback: "Other"
+
+columns:
+  id: "ID"
+  date: "Dt_Customer"
+  spend_components:
+    - "MntWines"
+    - "MntFruits"
+    - "MntMeatProducts"
+    - "MntFishProducts"
+    - "MntSweetProducts"
+    - "MntGoldProds"
+  purchase_channels:
+    - "NumDealsPurchases"
+    - "NumWebPurchases"
+    - "NumCatalogPurchases"
+    - "NumStorePurchases"
+  web_visits: "NumWebVisitsMonth"
+  campaign_history_cols:
+    - "AcceptedCmp1"
+    - "AcceptedCmp2"
+    - "AcceptedCmp3"
+    - "AcceptedCmp4"
+    - "AcceptedCmp5"
+  target: "Response"
+  complaint: "Complain"
+  known_constants:
+    - "Z_CostContact"
+    - "Z_Revenue"
+
+# Columns that MUST NEVER enter the clustering feature matrix.
+excluded_from_clustering:
+  - "ID"
+  - "Dt_Customer"
+  - "Year_Birth"
+  - "AcceptedCmp1"
+  - "AcceptedCmp2"
+  - "AcceptedCmp3"
+  - "AcceptedCmp4"
+  - "AcceptedCmp5"
+  - "Response"
+  - "Complain"
+  - "Z_CostContact"
+  - "Z_Revenue"
+
+engineered_features:
+  - name: "age"
+    description: "Reference year (max Dt_Customer year) minus Year_Birth"
+    group: "demographic"
+    always_keep: true
+  - name: "total_spend"
+    description: "Sum of all Mnt* spending columns"
+    group: "monetary"
+    always_keep: true
+  - name: "total_children"
+    description: "Kidhome + Teenhome"
+    group: "household"
+    always_keep: true
+  - name: "tenure_days"
+    description: "Days between Dt_Customer and reference date (max Dt_Customer)"
+    group: "engagement"
+    always_keep: true
+  - name: "spend_to_income"
+    description: "total_spend / Income (safe when Income <= 0, clipped to [0, 2])"
+    group: "engineered_candidate"
+    always_keep: false
+  - name: "share_wines"
+    description: "MntWines / total_spend (0 when total_spend == 0)"
+    group: "engineered_candidate"
+    always_keep: false
+  - name: "share_meat"
+    description: "MntMeatProducts / total_spend (0 when total_spend == 0)"
+    group: "engineered_candidate"
+    always_keep: false
+  - name: "share_gold"
+    description: "MntGoldProds / total_spend (0 when total_spend == 0)"
+    group: "engineered_candidate"
+    always_keep: false
+  - name: "share_fresh"
+    description: "(MntFruits + MntFishProducts + MntSweetProducts) / total_spend"
+    group: "engineered_candidate"
+    always_keep: false
+  - name: "high_income_low_spend"
+    description: "Flag: Income >= train 75th pct AND total_spend <= train 25th pct (computed cleanly via medians/quantiles inside builder)"
+    group: "engineered_candidate"
+    always_keep: false
+  - name: "total_purchases"
+    description: "Sum of Web + Catalog + Store purchases (if present)"
+    group: "omnichannel"
+    always_keep: true
+  - name: "web_purchase_share"
+    description: "NumWebPurchases / total_purchases (0 if no purchases)"
+    group: "engineered_candidate"
+    always_keep: false
+  - name: "deal_share"
+    description: "NumDealsPurchases / (total_purchases + NumDealsPurchases)"
+    group: "engineered_candidate"
+    always_keep: false
+
+clustering:
+  k_range: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  bootstrap_runs: 30
+  bootstrap_fraction: 0.85
+  fence_sitter_threshold: 0.70
+  stability_ablation_min_delta: -0.005
+  log1p_cols:
+    - "Income"
+    - "total_spend"
+    - "MntWines"
+    - "MntFruits"
+    - "MntMeatProducts"
+    - "MntFishProducts"
+    - "MntSweetProducts"
+    - "MntGoldProds"
+  pca_variance_comparison: 0.90
+  surrogate_max_depth: 4
+
+response_model:
+  test_size: 0.25
+  cv_folds: 5
+  exclude_cols:
+    - "ID"
+    - "Dt_Customer"
+    - "Year_Birth"
+    - "Response"
+    - "Z_CostContact"
+    - "Z_Revenue"
+    # Note: AcceptedCmp1..5 are past campaigns BEFORE the latest Response campaign.
+    # We explicitly audit and also run a 'strict_no_history' ablation without them.
