@@ -42,7 +42,7 @@ def main() -> None:
                         <div>
                             <div class="obs-kicker" style="color:{color};">{segment_marker_char(seg_id)} SEGMENT {seg_id} · {p['share_pct']:.1f}%</div>
                             <h3 style="margin:0.05rem 0; font-size:1.18rem;">{p['name']}</h3>
-                            <div class="obs-muted" style="font-size:0.8rem;">{p['trait_subtitle']} · n = {p['count']:,}</div>
+                            <div class="obs-muted" style="font-size:0.8rem;">{p['trait_subtitle']} · <span style="white-space:nowrap;">n = {p['count']:,}</span></div>
                         </div>
                     </div>
                     <div style="margin-top:0.65rem;">

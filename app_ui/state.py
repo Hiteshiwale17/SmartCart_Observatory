@@ -141,8 +141,16 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }}
         .block-container {{
-            padding-top: 2.1rem !important;
-            padding-bottom: 1.5rem !important;
+            padding-top: 4.15rem !important;
+            padding-bottom: 1.75rem !important;
+            max-width: 1400px;
+        }}
+        header[data-testid="stHeader"] {{
+            background: {t['bg']}ee !important;
+            backdrop-filter: blur(8px);
+        }}
+        .obs-card h1 a, .obs-card h2 a, .obs-card h3 a, .obs-card [data-testid="stHeaderActionElements"] {{
+            display: none !important;
         }}
         section[data-testid="stSidebar"] {{
             background-color: {t['surface']};
@@ -208,19 +216,22 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 0.6rem;
-            padding: 0.25rem 0 0.75rem 0;
-            margin-bottom: 0.55rem;
+            gap: 0.75rem;
+            padding: 0.55rem 0 0.85rem 0;
+            margin: 0 0 0.85rem 0;
             border-bottom: 1px solid {t['border']};
+            position: relative;
+            z-index: 1;
         }}
         .obs-brand {{
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.75rem;
         }}
         .obs-brand-mark {{
-            width: 34px;
-            height: 34px;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
             border-radius: 10px;
             display: inline-flex;
             align-items: center;
@@ -228,21 +239,25 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
             background: linear-gradient(135deg, {t['accent']}33, {t['surface_alt']});
             border: 1px solid {t['accent']}66;
             color: {t['accent']};
-            font-size: 1.05rem;
+            font-size: 1.15rem;
             font-weight: 700;
+            line-height: 1;
         }}
         .obs-brand-title {{
             font-family: 'Space Grotesk', system-ui, sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: {t['text']};
-            line-height: 1.1;
+            line-height: 1.28;
             letter-spacing: -0.02em;
+            margin: 0;
+            padding: 0;
         }}
         .obs-brand-sub {{
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: {t['muted']};
-            margin-top: 1px;
+            line-height: 1.3;
+            margin-top: 2px;
         }}
         .obs-brand-tags {{
             display: flex;
