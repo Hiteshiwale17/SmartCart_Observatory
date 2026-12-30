@@ -1,0 +1,83 @@
+"""Page 11: Ask SmartCart — Validated NL filter parser (zero code execution, grounded stats)."""
+
+from __future__ import annotations
+
+import streamlit as st
+from app_ui.state import load_metrics, load_scored_customers, render_footer, render_page_header
+
+from smartcart.assistant.grounding import build_grounded_answer, verify_numeric_grounding
+from smartcart.assistant.parser import execute_customer_query, parse_question_to_query
+
+EXAMPLES = [
+    "high income but low spending",
+    "show uncertain fence-sitters",
+    "PhD customers in segment 1 with no kids",
+    "families with high spend who responded",
+    "income > 70k spending < 300",
+]
+
+
+def main() -> None:
+    df = load_scored_customers()
+    metrics = load_metrics()
+    fence_thr = float(metrics["selected_model"]["fence_sitter_threshold"])
+
+    render_page_header(
+        "QUESTION YOUR CUSTOMERS",
+        "Ask SmartCart",
+        "Ask plain-English questions — translated into a validated Pydantic filter object executed strictly with pandas. Works 100% locally with zero API keys.",
+        """
+        Safety & Honesty guarantees:
+        - **Never executes generated code.** Questions map to a strict allow-listed `FilterCondition` schema.
+        - **Numeric grounding check:** Every number in the generated answer is verified against the computed pandas result.
+        - Works completely offline using a deterministic rule-based parser (no paid LLM key required).
+        """,
+    )
+
+    st.caption("Try an example question:")
+    btn_cols = st.columns(len(EXAMPLES))
+    for i, ex in enumerate(EXAMPLES):
+        if btn_cols[i].button(ex, key=f"ask_ex_{i}", use_container_width=True):
+            st.session_state["ask_query_text"] = ex
+
+    question = st.text_input(
+        "Ask a question about your customers",
+        value=st.session_state.get("ask_query_text", EXAMPLES[0]),
+        key="ask_query_input",
+    )
+
+    if question.strip():
+        query = parse_question_to_query(question, df, fence_threshold=fence_thr)
+        matched, stats = execute_customer_query(df, query)
+        cond_nums = [float(c.value) for c in query.conditions if isinstance(c.value, (int, float))]
+        answer, allowed = build_grounded_answer(query.summary_label, stats, filter_numbers=cond_nums)
+        grounded = verify_numeric_grounding(answer, allowed)
+
+        st.markdown(
+            f"""
+            <div class="obs-card" style="margin:0.6rem 0;">
+                <div class="obs-kicker">{'NUMERIC GROUNDING VERIFIED' if grounded else 'GROUNDING CHECK FLAGGED'}</div>
+                <p style="font-size:1.0rem; margin:0.35rem 0 0 0;">{answer}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        with st.expander("View validated filter JSON (no code execution)", expanded=False):
+            st.json(query.model_dump())
+
+        if matched.empty:
+            st.info("No matching customers found. Try loosening one filter phrase.")
+        else:
+            show_cols = [
+                c
+                for c in ["ID", "segment", "Income", "total_spend", "total_purchases", "total_children", "confidence", "Education", "Marital_Status", "Response"]
+                if c in matched.columns
+            ]
+            st.dataframe(matched[show_cols].head(50), use_container_width=True, hide_index=True)
+
+    render_footer()
+
+
+if __name__ == "__main__":
+    main()

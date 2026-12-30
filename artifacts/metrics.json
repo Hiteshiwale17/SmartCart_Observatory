@@ -1,0 +1,1211 @@
+{
+  "dataset": {
+    "file_name": "marketing_campaign.csv",
+    "file_bytes": 220188,
+    "sha256": "cd0affa36b1b981e80ba0e27767e9b3ab723f7a3dba948f722af81abc6b990ea",
+    "delimiter": "'\\t'",
+    "raw_rows": 2240,
+    "raw_cols": 29,
+    "columns": [
+      "ID",
+      "Year_Birth",
+      "Education",
+      "Marital_Status",
+      "Income",
+      "Kidhome",
+      "Teenhome",
+      "Dt_Customer",
+      "Recency",
+      "MntWines",
+      "MntFruits",
+      "MntMeatProducts",
+      "MntFishProducts",
+      "MntSweetProducts",
+      "MntGoldProds",
+      "NumDealsPurchases",
+      "NumWebPurchases",
+      "NumCatalogPurchases",
+      "NumStorePurchases",
+      "NumWebVisitsMonth",
+      "AcceptedCmp3",
+      "AcceptedCmp4",
+      "AcceptedCmp5",
+      "AcceptedCmp1",
+      "AcceptedCmp2",
+      "Complain",
+      "Z_CostContact",
+      "Z_Revenue",
+      "Response"
+    ],
+    "cleaned_rows": 2054,
+    "reference_date": "2014-06-29",
+    "reference_year": 2014,
+    "domain_label": "retail / omnichannel customer data",
+    "optional_columns": {
+      "purchase_cols": [
+        "NumDealsPurchases",
+        "NumWebPurchases",
+        "NumCatalogPurchases",
+        "NumStorePurchases",
+        "NumWebVisitsMonth"
+      ],
+      "campaign_cols": [
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5"
+      ],
+      "has_response": true,
+      "has_complain": true,
+      "z_cols": [
+        "Z_CostContact",
+        "Z_Revenue"
+      ],
+      "is_omnichannel": true,
+      "domain_label": "retail / omnichannel customer data"
+    }
+  },
+  "selected_model": {
+    "algorithm": "kmeans",
+    "k": 3,
+    "scaling_mode": "log1p_standard",
+    "space": "full_scaled",
+    "n_features_clustering": 28,
+    "raw_num_features": [
+      "Income",
+      "age",
+      "total_children",
+      "tenure_days",
+      "Recency",
+      "total_spend",
+      "MntWines",
+      "MntFruits",
+      "MntMeatProducts",
+      "MntFishProducts",
+      "MntSweetProducts",
+      "MntGoldProds",
+      "total_purchases",
+      "NumWebVisitsMonth",
+      "share_wines",
+      "share_meat",
+      "share_gold",
+      "share_fresh",
+      "high_income_low_spend",
+      "web_purchase_share",
+      "deal_share"
+    ],
+    "raw_cat_features": [
+      "Education",
+      "Marital_Status"
+    ],
+    "kept_candidate_features": [
+      "share_wines",
+      "share_meat",
+      "share_gold",
+      "share_fresh",
+      "high_income_low_spend",
+      "web_purchase_share",
+      "deal_share"
+    ],
+    "n_clusters": 3,
+    "noise_share": 0.0,
+    "smallest_cluster_n": 569,
+    "smallest_cluster_share": 0.277,
+    "silhouette": 0.1984,
+    "davies_bouldin": 1.7998,
+    "calinski_harabasz": 570.02,
+    "inertia": 29172.34,
+    "bic": null,
+    "bootstrap_ari_mean": 0.9684,
+    "bootstrap_ari_std": 0.0795,
+    "bootstrap_ari_ci_low": 0.6957,
+    "bootstrap_ari_ci_high": 1.0,
+    "bootstrap_runs": 30,
+    "centroid_rule_agreement": 1.0,
+    "fence_sitter_threshold": 0.7,
+    "fence_sitter_count": 9,
+    "fence_sitter_pct": 0.4
+  },
+  "stability": {
+    "ari_runs": [
+      0.6334,
+      0.9985,
+      0.7194,
+      0.9856,
+      0.9857,
+      1.0,
+      1.0,
+      0.9933,
+      0.9949,
+      0.9937,
+      0.9933,
+      0.9776,
+      0.9806,
+      0.9853,
+      0.9966,
+      0.966,
+      0.9711,
+      0.9967,
+      0.9966,
+      0.9963,
+      0.9933,
+      0.9985,
+      0.9663,
+      0.9913,
+      0.9926,
+      0.9985,
+      0.9671,
+      1.0,
+      0.9928,
+      0.9882
+    ],
+    "segment_jaccard": {
+      "0": {
+        "mean": 0.976,
+        "ci_low": 0.7546,
+        "ci_high": 1.0
+      },
+      "1": {
+        "mean": 0.9883,
+        "ci_low": 0.9025,
+        "ci_high": 1.0
+      },
+      "2": {
+        "mean": 0.9655,
+        "ci_low": 0.6487,
+        "ci_high": 1.0
+      }
+    },
+    "coassignment_matrix": [
+      [
+        0.9943,
+        0.0004,
+        0.0052
+      ],
+      [
+        0.0007,
+        0.9912,
+        0.0081
+      ],
+      [
+        0.02,
+        0.0034,
+        0.9765
+      ]
+    ]
+  },
+  "null_test": {
+    "real_silhouette": 0.1984,
+    "null_silhouette_mean": 0.0357,
+    "null_silhouette_std": 0.002,
+    "null_runs": [
+      0.0372,
+      0.0363,
+      0.0369,
+      0.037,
+      0.0346,
+      0.0366,
+      0.0358,
+      0.0302,
+      0.0363,
+      0.0361
+    ],
+    "p_value": 0.0909,
+    "beats_null": true
+  },
+  "pca_3d": {
+    "explained_variance_ratio": [
+      0.3482,
+      0.1422,
+      0.0853
+    ],
+    "total_explained_variance": 0.5757
+  },
+  "scaling_comparison": [
+    {
+      "mode": "raw_standard",
+      "k": 4,
+      "silhouette": 0.1626,
+      "davies_bouldin": 1.4541,
+      "calinski_harabasz": 401.22,
+      "smallest_cluster_share": 0.0015,
+      "bootstrap_ari": 0.8129
+    },
+    {
+      "mode": "log1p_standard",
+      "k": 4,
+      "silhouette": 0.1686,
+      "davies_bouldin": 1.8674,
+      "calinski_harabasz": 449.47,
+      "smallest_cluster_share": 0.1865,
+      "bootstrap_ari": 0.8336
+    },
+    {
+      "mode": "robust",
+      "k": 4,
+      "silhouette": 0.1633,
+      "davies_bouldin": 1.4404,
+      "calinski_harabasz": 505.87,
+      "smallest_cluster_share": 0.0005,
+      "bootstrap_ari": 0.885
+    }
+  ],
+  "pca_comparison": {
+    "variance_target": 0.9,
+    "pca_components": 12,
+    "pca_explained_variance": 0.908,
+    "comparison": [
+      {
+        "space": "full_scaled",
+        "n_dims": 28,
+        "silhouette": 0.1704,
+        "davies_bouldin": 1.8684,
+        "bootstrap_ari": 0.8938
+      },
+      {
+        "space": "pca_90pct",
+        "n_dims": 12,
+        "silhouette": 0.1946,
+        "davies_bouldin": 1.7164,
+        "bootstrap_ari": 0.8623
+      }
+    ]
+  },
+  "feature_ablation": [
+    {
+      "feature": "spend_to_income",
+      "base_ari": 0.9533,
+      "with_ari": 0.9033,
+      "delta_ari": -0.05,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1924,
+      "delta_silhouette": 0.0379,
+      "kept": false
+    },
+    {
+      "feature": "share_wines",
+      "base_ari": 0.9533,
+      "with_ari": 0.978,
+      "delta_ari": 0.0247,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1704,
+      "delta_silhouette": 0.0159,
+      "kept": true
+    },
+    {
+      "feature": "share_meat",
+      "base_ari": 0.9533,
+      "with_ari": 0.9758,
+      "delta_ari": 0.0225,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1468,
+      "delta_silhouette": -0.0077,
+      "kept": true
+    },
+    {
+      "feature": "share_gold",
+      "base_ari": 0.9533,
+      "with_ari": 0.9759,
+      "delta_ari": 0.0226,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1624,
+      "delta_silhouette": 0.0079,
+      "kept": true
+    },
+    {
+      "feature": "share_fresh",
+      "base_ari": 0.9533,
+      "with_ari": 0.9763,
+      "delta_ari": 0.023,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1725,
+      "delta_silhouette": 0.018,
+      "kept": true
+    },
+    {
+      "feature": "high_income_low_spend",
+      "base_ari": 0.9533,
+      "with_ari": 0.9603,
+      "delta_ari": 0.007,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1923,
+      "delta_silhouette": 0.0378,
+      "kept": true
+    },
+    {
+      "feature": "web_purchase_share",
+      "base_ari": 0.9533,
+      "with_ari": 0.9795,
+      "delta_ari": 0.0262,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1592,
+      "delta_silhouette": 0.0047,
+      "kept": true
+    },
+    {
+      "feature": "deal_share",
+      "base_ari": 0.9533,
+      "with_ari": 0.9848,
+      "delta_ari": 0.0315,
+      "base_silhouette": 0.1545,
+      "with_silhouette": 0.1547,
+      "delta_silhouette": 0.0002,
+      "kept": true
+    }
+  ],
+  "algorithm_comparison": [
+    {
+      "algorithm": "kmeans",
+      "k": 2,
+      "n_clusters": 2,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 996,
+      "smallest_cluster_share": 0.4849,
+      "silhouette": 0.2501,
+      "davies_bouldin": 1.5454,
+      "calinski_harabasz": 769.17,
+      "inertia": 33013.06,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 3,
+      "n_clusters": 3,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 569,
+      "smallest_cluster_share": 0.277,
+      "silhouette": 0.1984,
+      "davies_bouldin": 1.7998,
+      "calinski_harabasz": 570.02,
+      "inertia": 29172.34,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 4,
+      "n_clusters": 4,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 384,
+      "smallest_cluster_share": 0.187,
+      "silhouette": 0.1704,
+      "davies_bouldin": 1.8684,
+      "calinski_harabasz": 472.66,
+      "inertia": 26829.71,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 5,
+      "n_clusters": 5,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.1712,
+      "davies_bouldin": 1.5192,
+      "calinski_harabasz": 429.17,
+      "inertia": 24696.66,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 6,
+      "n_clusters": 6,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.1276,
+      "davies_bouldin": 1.8594,
+      "calinski_harabasz": 377.42,
+      "inertia": 23621.63,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 7,
+      "n_clusters": 7,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.1166,
+      "davies_bouldin": 1.9818,
+      "calinski_harabasz": 340.66,
+      "inertia": 22710.54,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 8,
+      "n_clusters": 8,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.1097,
+      "davies_bouldin": 2.059,
+      "calinski_harabasz": 310.47,
+      "inertia": 22009.19,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 9,
+      "n_clusters": 9,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.105,
+      "davies_bouldin": 2.0867,
+      "calinski_harabasz": 284.58,
+      "inertia": 21477.3,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 10,
+      "n_clusters": 10,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.1051,
+      "davies_bouldin": 2.095,
+      "calinski_harabasz": 262.65,
+      "inertia": 21047.0,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 2,
+      "n_clusters": 2,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 750,
+      "smallest_cluster_share": 0.3651,
+      "silhouette": 0.2243,
+      "davies_bouldin": 1.5585,
+      "calinski_harabasz": 666.77,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 3,
+      "n_clusters": 3,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 564,
+      "smallest_cluster_share": 0.2746,
+      "silhouette": 0.1468,
+      "davies_bouldin": 2.1349,
+      "calinski_harabasz": 499.67,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 4,
+      "n_clusters": 4,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.1515,
+      "davies_bouldin": 1.6531,
+      "calinski_harabasz": 409.63,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 5,
+      "n_clusters": 5,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.1423,
+      "davies_bouldin": 1.7255,
+      "calinski_harabasz": 368.85,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 6,
+      "n_clusters": 6,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.092,
+      "davies_bouldin": 2.0279,
+      "calinski_harabasz": 322.84,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 7,
+      "n_clusters": 7,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.0952,
+      "davies_bouldin": 2.1519,
+      "calinski_harabasz": 293.23,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 8,
+      "n_clusters": 8,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.0786,
+      "davies_bouldin": 2.2979,
+      "calinski_harabasz": 269.68,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 9,
+      "n_clusters": 9,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.079,
+      "davies_bouldin": 2.2634,
+      "calinski_harabasz": 247.9,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 10,
+      "n_clusters": 10,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.0728,
+      "davies_bouldin": 2.2712,
+      "calinski_harabasz": 229.03,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 2,
+      "n_clusters": 2,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 188,
+      "smallest_cluster_share": 0.0915,
+      "silhouette": 0.2229,
+      "davies_bouldin": 1.8212,
+      "calinski_harabasz": 188.4,
+      "inertia": null,
+      "bic": -20477.12,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 3,
+      "n_clusters": 3,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 88,
+      "smallest_cluster_share": 0.0428,
+      "silhouette": 0.0575,
+      "davies_bouldin": 2.5277,
+      "calinski_harabasz": 120.44,
+      "inertia": null,
+      "bic": -32627.77,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 4,
+      "n_clusters": 4,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 63,
+      "smallest_cluster_share": 0.0307,
+      "silhouette": 0.1508,
+      "davies_bouldin": 2.1837,
+      "calinski_harabasz": 346.89,
+      "inertia": null,
+      "bic": -34528.04,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 5,
+      "n_clusters": 5,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 72,
+      "smallest_cluster_share": 0.0351,
+      "silhouette": 0.0931,
+      "davies_bouldin": 2.5585,
+      "calinski_harabasz": 271.1,
+      "inertia": null,
+      "bic": -38603.42,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 6,
+      "n_clusters": 6,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 51,
+      "smallest_cluster_share": 0.0248,
+      "silhouette": 0.0585,
+      "davies_bouldin": 2.5068,
+      "calinski_harabasz": 190.78,
+      "inertia": null,
+      "bic": -39010.24,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 7,
+      "n_clusters": 7,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": -0.001,
+      "davies_bouldin": 2.0005,
+      "calinski_harabasz": 125.97,
+      "inertia": null,
+      "bic": -45278.77,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 8,
+      "n_clusters": 8,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": -0.0093,
+      "davies_bouldin": 2.2303,
+      "calinski_harabasz": 146.9,
+      "inertia": null,
+      "bic": -43586.65,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 9,
+      "n_clusters": 9,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 3,
+      "smallest_cluster_share": 0.0015,
+      "silhouette": 0.0124,
+      "davies_bouldin": 2.4688,
+      "calinski_harabasz": 148.48,
+      "inertia": null,
+      "bic": -37180.95,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "gmm",
+      "k": 10,
+      "n_clusters": 10,
+      "noise_share": 0.0,
+      "smallest_cluster_n": 16,
+      "smallest_cluster_share": 0.0078,
+      "silhouette": 0.0391,
+      "davies_bouldin": 2.9883,
+      "calinski_harabasz": 161.69,
+      "inertia": null,
+      "bic": -33693.46,
+      "min_cluster_size": null
+    },
+    {
+      "algorithm": "hdbscan",
+      "k": 0,
+      "n_clusters": 0,
+      "noise_share": 1.0,
+      "smallest_cluster_n": 0,
+      "smallest_cluster_share": 0.0,
+      "silhouette": null,
+      "davies_bouldin": null,
+      "calinski_harabasz": null,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": 25.0
+    },
+    {
+      "algorithm": "hdbscan",
+      "k": 0,
+      "n_clusters": 0,
+      "noise_share": 1.0,
+      "smallest_cluster_n": 0,
+      "smallest_cluster_share": 0.0,
+      "silhouette": null,
+      "davies_bouldin": null,
+      "calinski_harabasz": null,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": 40.0
+    },
+    {
+      "algorithm": "hdbscan",
+      "k": 0,
+      "n_clusters": 0,
+      "noise_share": 1.0,
+      "smallest_cluster_n": 0,
+      "smallest_cluster_share": 0.0,
+      "silhouette": null,
+      "davies_bouldin": null,
+      "calinski_harabasz": null,
+      "inertia": null,
+      "bic": null,
+      "min_cluster_size": 60.0
+    }
+  ],
+  "selection_shortlist": [
+    {
+      "algorithm": "kmeans",
+      "k": 3,
+      "silhouette": 0.1984,
+      "davies_bouldin": 1.7998,
+      "calinski_harabasz": 570.02,
+      "smallest_cluster_share": 0.277,
+      "bootstrap_ari": 0.9492,
+      "bootstrap_ari_ci_low": 0.6635,
+      "bootstrap_ari_ci_high": 1.0,
+      "composite_score": 0.6113
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 4,
+      "silhouette": 0.1704,
+      "davies_bouldin": 1.8684,
+      "calinski_harabasz": 472.66,
+      "smallest_cluster_share": 0.187,
+      "bootstrap_ari": 0.9094,
+      "bootstrap_ari_ci_low": 0.6275,
+      "bootstrap_ari_ci_high": 0.9934,
+      "composite_score": 0.5768
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 3,
+      "silhouette": 0.1468,
+      "davies_bouldin": 2.1349,
+      "calinski_harabasz": 499.67,
+      "smallest_cluster_share": 0.2746,
+      "bootstrap_ari": 0.5973,
+      "bootstrap_ari_ci_low": 0.5083,
+      "bootstrap_ari_ci_high": 0.689,
+      "composite_score": 0.3946
+    }
+  ],
+  "surrogate": {
+    "fidelity_test": 0.9163,
+    "fidelity_train": 0.9331,
+    "rules_text": "|--- MntMeatProducts <= 85.50\n|   |--- share_wines <= 0.46\n|   |   |--- MntWines <= 54.50\n|   |   |   |--- MntWines <= 25.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- MntWines >  25.50\n|   |   |   |   |--- class: 0\n|   |   |--- MntWines >  54.50\n|   |   |   |--- MntFruits <= 14.50\n|   |   |   |   |--- class: 2\n|   |   |   |--- MntFruits >  14.50\n|   |   |   |   |--- class: 1\n|   |--- share_wines >  0.46\n|   |   |--- MntWines <= 23.50\n|   |   |   |--- share_wines <= 0.63\n|   |   |   |   |--- class: 0\n|   |   |   |--- share_wines >  0.63\n|   |   |   |   |--- class: 2\n|   |   |--- MntWines >  23.50\n|   |   |   |--- MntFishProducts <= 23.50\n|   |   |   |   |--- class: 2\n|   |   |   |--- MntFishProducts >  23.50\n|   |   |   |   |--- class: 2\n|--- MntMeatProducts >  85.50\n|   |--- deal_share <= 0.22\n|   |   |--- share_fresh <= 0.04\n|   |   |   |--- total_children <= 0.50\n|   |   |   |   |--- class: 1\n|   |   |   |--- total_children >  0.50\n|   |   |   |   |--- class: 2\n|   |   |--- share_fresh >  0.04\n|   |   |   |--- Income <= 48075.00\n|   |   |   |   |--- class: 1\n|   |   |   |--- Income >  48075.00\n|   |   |   |   |--- class: 1\n|   |--- deal_share >  0.22\n|   |   |--- MntFishProducts <= 49.50\n|   |   |   |--- share_fresh <= 0.14\n|   |   |   |   |--- class: 2\n|   |   |   |--- share_fresh >  0.14\n|   |   |   |   |--- class: 0\n|   |   |--- MntFishProducts >  49.50\n|   |   |   |--- class: 1\n",
+    "segment_rules": {
+      "0": [
+        "MntMeatProducts <= 85.5 AND share_wines <= 0.5 AND MntWines <= 54.5 AND MntWines <= 25.5 (n=332)",
+        "MntMeatProducts <= 85.5 AND share_wines <= 0.5 AND MntWines <= 54.5 AND MntWines > 25.5 (n=60)",
+        "MntMeatProducts <= 85.5 AND share_wines > 0.5 AND MntWines <= 23.5 AND share_wines <= 0.6 (n=41)"
+      ],
+      "1": [
+        "MntMeatProducts > 85.5 AND deal_share <= 0.2 AND share_fresh > 0.0 AND Income > 48,075.0 (n=537)",
+        "MntMeatProducts > 85.5 AND deal_share > 0.2 AND MntFishProducts > 49.5 (n=25)",
+        "MntMeatProducts <= 85.5 AND share_wines <= 0.5 AND MntWines > 54.5 AND MntFruits > 14.5 (n=18)"
+      ],
+      "2": [
+        "MntMeatProducts <= 85.5 AND share_wines > 0.5 AND MntWines > 23.5 AND MntFishProducts <= 23.5 (n=320)",
+        "MntMeatProducts > 85.5 AND deal_share > 0.2 AND MntFishProducts <= 49.5 AND share_fresh <= 0.1 (n=55)",
+        "MntMeatProducts <= 85.5 AND share_wines <= 0.5 AND MntWines > 54.5 AND MntFruits <= 14.5 (n=30)"
+      ]
+    },
+    "global_importance": {
+      "MntMeatProducts": 0.1915,
+      "share_wines": 0.123,
+      "MntWines": 0.089,
+      "deal_share": 0.043,
+      "share_fresh": 0.0338,
+      "MntFishProducts": 0.0287,
+      "Income": 0.0261,
+      "MntFruits": 0.0153,
+      "total_children": 0.0055,
+      "age": 0.0,
+      "tenure_days": 0.0,
+      "Recency": 0.0,
+      "total_spend": 0.0,
+      "MntSweetProducts": 0.0,
+      "MntGoldProds": 0.0,
+      "total_purchases": 0.0,
+      "NumWebVisitsMonth": 0.0,
+      "share_meat": 0.0,
+      "share_gold": 0.0,
+      "high_income_low_spend": 0.0,
+      "web_purchase_share": 0.0
+    },
+    "disclaimer": "These rules and SHAP values explain the clustering model's boundaries, not why customers behave that way."
+  },
+  "personas": [
+    {
+      "segment_id": 0,
+      "archetype_key": "value_browsers",
+      "name": "Deal-Sensitive Browsers",
+      "trait_subtitle": "Budget-tier, low-spend",
+      "count": 569,
+      "share_pct": 27.7,
+      "mean_income": 28690.0,
+      "mean_income_delta_pct": -44.9,
+      "mean_spend": 72.0,
+      "mean_spend_delta_pct": -88.1,
+      "mean_children": 1.1,
+      "mean_recency": 49.6,
+      "mean_purchases": 5.2,
+      "mean_web_visits": 6.7,
+      "response_rate_pct": 11.1,
+      "response_delta_pp": -4.2,
+      "avg_confidence": 0.995,
+      "jaccard_mean": 0.976,
+      "jaccard_ci_low": 0.7546,
+      "jaccard_ci_high": 1.0,
+      "radar_vs_avg": {
+        "Income": 0.55,
+        "Spend": 0.12,
+        "Purchases": 0.41,
+        "Children": 1.15,
+        "Web Visits": 1.25,
+        "Deals": 0.82
+      },
+      "summary": "Lower spend and income with higher web visits and deal reliance.",
+      "recommended_channel": "Low-cost Email + App Push",
+      "primary_action": "Use targeted low-cost coupons and entry-level bundles to convert high web browsing into orders.",
+      "kpi_to_watch": "Web conversion rate, cost per acquisition, and discount share.",
+      "avoid": "High-cost printed catalogs or broad expensive outreach.",
+      "experiment_idea": "Test threshold-based free shipping vs. flat discount voucher.",
+      "overall_avg": {
+        "income": 52044.0,
+        "spend": 606.0,
+        "children": 0.96,
+        "response_rate_pct": 15.2
+      }
+    },
+    {
+      "segment_id": 1,
+      "archetype_key": "affluent_omnispenders",
+      "name": "High-Spend Loyalists",
+      "trait_subtitle": "High-income, high-spend",
+      "count": 832,
+      "share_pct": 40.5,
+      "mean_income": 70599.0,
+      "mean_income_delta_pct": 35.7,
+      "mean_spend": 1171.0,
+      "mean_spend_delta_pct": 93.1,
+      "mean_children": 0.48,
+      "mean_recency": 49.7,
+      "mean_purchases": 19.0,
+      "mean_web_visits": 3.6,
+      "response_rate_pct": 21.0,
+      "response_delta_pp": 5.8,
+      "avg_confidence": 0.991,
+      "jaccard_mean": 0.9883,
+      "jaccard_ci_low": 0.9025,
+      "jaccard_ci_high": 1.0,
+      "radar_vs_avg": {
+        "Income": 1.36,
+        "Spend": 1.93,
+        "Purchases": 1.51,
+        "Children": 0.5,
+        "Web Visits": 0.68,
+        "Deals": 0.83
+      },
+      "summary": "Top total spending and income with active multi-channel purchasing.",
+      "recommended_channel": "Catalog + Direct VIP Email",
+      "primary_action": "Offer early-access bundles, curated wine/meat pairings, and tier-free perks instead of deep discounts.",
+      "kpi_to_watch": "Retention rate, basket margin, and catalog reorder frequency.",
+      "avoid": "Unnecessary blanket discounting that erodes margin.",
+      "experiment_idea": "A/B test curated bundle early access vs. standard promotional email on a 20% holdout.",
+      "overall_avg": {
+        "income": 52044.0,
+        "spend": 606.0,
+        "children": 0.96,
+        "response_rate_pct": 15.2
+      }
+    },
+    {
+      "segment_id": 2,
+      "archetype_key": "family_steady",
+      "name": "Household Value Shoppers",
+      "trait_subtitle": "Mid-income, low-spend",
+      "count": 653,
+      "share_pct": 31.8,
+      "mean_income": 48613.0,
+      "mean_income_delta_pct": -6.6,
+      "mean_spend": 353.0,
+      "mean_spend_delta_pct": -41.8,
+      "mean_children": 1.43,
+      "mean_recency": 47.4,
+      "mean_purchases": 10.8,
+      "mean_web_visits": 6.3,
+      "response_rate_pct": 11.5,
+      "response_delta_pp": -3.8,
+      "avg_confidence": 0.976,
+      "jaccard_mean": 0.9655,
+      "jaccard_ci_low": 0.6487,
+      "jaccard_ci_high": 1.0,
+      "radar_vs_avg": {
+        "Income": 0.93,
+        "Spend": 0.58,
+        "Purchases": 0.86,
+        "Children": 1.5,
+        "Web Visits": 1.19,
+        "Deals": 1.37
+      },
+      "summary": "Larger households with moderate spending and steady store/web activity.",
+      "recommended_channel": "Store Flyers + Email",
+      "primary_action": "Promote family-sized staples, repeat-purchase reminders, and loyalty points across store and web.",
+      "kpi_to_watch": "Order frequency, average basket size, and multi-category share.",
+      "avoid": "Luxury-only positioning misaligned with household budgets.",
+      "experiment_idea": "Test weekly meal-prep bundle messaging against single-item promos.",
+      "overall_avg": {
+        "income": 52044.0,
+        "spend": 606.0,
+        "children": 0.96,
+        "response_rate_pct": 15.2
+      }
+    }
+  ],
+  "response_model": {
+    "best_model_name": "logistic_regression",
+    "metrics_table": [
+      {
+        "model": "segment_average_baseline",
+        "pr_auc": 0.2148,
+        "roc_auc": 0.6339,
+        "brier": 0.1244,
+        "cv_roc_auc": null,
+        "top_20pct_lift": 1.535
+      },
+      {
+        "model": "logistic_regression",
+        "pr_auc": 0.6529,
+        "pr_auc_ci_low": 0.5492,
+        "pr_auc_ci_high": 0.769,
+        "roc_auc": 0.9004,
+        "roc_auc_ci_low": 0.8712,
+        "roc_auc_ci_high": 0.9316,
+        "brier": 0.0799,
+        "cv_roc_auc": 0.9026,
+        "top_20pct_lift": 3.455
+      },
+      {
+        "model": "gradient_boosting",
+        "pr_auc": 0.6175,
+        "pr_auc_ci_low": 0.512,
+        "pr_auc_ci_high": 0.7347,
+        "roc_auc": 0.8846,
+        "roc_auc_ci_low": 0.8483,
+        "roc_auc_ci_high": 0.9205,
+        "brier": 0.0867,
+        "cv_roc_auc": 0.9007,
+        "top_20pct_lift": 3.327
+      },
+      {
+        "model": "logistic_no_history_ablation",
+        "pr_auc": 0.531,
+        "pr_auc_ci_low": 0.4225,
+        "pr_auc_ci_high": 0.6498,
+        "roc_auc": 0.8705,
+        "roc_auc_ci_low": 0.835,
+        "roc_auc_ci_high": 0.9026,
+        "brier": 0.0947,
+        "cv_roc_auc": 0.8607,
+        "top_20pct_lift": 2.879
+      }
+    ],
+    "holdout_size": 514,
+    "train_size": 1540,
+    "base_response_rate_holdout": 0.1518,
+    "calibration": {
+      "mean_pred": [
+        0.0016,
+        0.0065,
+        0.0164,
+        0.0326,
+        0.0668,
+        0.1379,
+        0.2964,
+        0.6984
+      ],
+      "frac_pos": [
+        0.0,
+        0.0156,
+        0.0,
+        0.0625,
+        0.0312,
+        0.1406,
+        0.3281,
+        0.6308
+      ]
+    },
+    "cumulative_gain_model": [
+      {
+        "decile_pct": 9.9,
+        "cum_gain": 0.4487,
+        "lift": 4.522,
+        "response_rate": 0.6863
+      },
+      {
+        "decile_pct": 20.0,
+        "cum_gain": 0.6923,
+        "lift": 3.455,
+        "response_rate": 0.5243
+      },
+      {
+        "decile_pct": 30.0,
+        "cum_gain": 0.8974,
+        "lift": 2.995,
+        "response_rate": 0.4545
+      },
+      {
+        "decile_pct": 40.1,
+        "cum_gain": 0.9231,
+        "lift": 2.303,
+        "response_rate": 0.3495
+      },
+      {
+        "decile_pct": 50.0,
+        "cum_gain": 0.9359,
+        "lift": 1.872,
+        "response_rate": 0.284
+      },
+      {
+        "decile_pct": 59.9,
+        "cum_gain": 0.9744,
+        "lift": 1.626,
+        "response_rate": 0.2468
+      },
+      {
+        "decile_pct": 70.0,
+        "cum_gain": 0.9872,
+        "lift": 1.409,
+        "response_rate": 0.2139
+      },
+      {
+        "decile_pct": 80.0,
+        "cum_gain": 0.9872,
+        "lift": 1.235,
+        "response_rate": 0.1873
+      },
+      {
+        "decile_pct": 90.1,
+        "cum_gain": 1.0,
+        "lift": 1.11,
+        "response_rate": 0.1685
+      },
+      {
+        "decile_pct": 100.0,
+        "cum_gain": 1.0,
+        "lift": 1.0,
+        "response_rate": 0.1518
+      }
+    ],
+    "cumulative_gain_segment": [
+      {
+        "decile_pct": 9.9,
+        "cum_gain": 0.1538,
+        "lift": 1.551,
+        "response_rate": 0.2353
+      },
+      {
+        "decile_pct": 20.0,
+        "cum_gain": 0.3077,
+        "lift": 1.535,
+        "response_rate": 0.233
+      },
+      {
+        "decile_pct": 30.0,
+        "cum_gain": 0.4744,
+        "lift": 1.583,
+        "response_rate": 0.2403
+      },
+      {
+        "decile_pct": 40.1,
+        "cum_gain": 0.641,
+        "lift": 1.599,
+        "response_rate": 0.2427
+      },
+      {
+        "decile_pct": 50.0,
+        "cum_gain": 0.6923,
+        "lift": 1.385,
+        "response_rate": 0.2101
+      },
+      {
+        "decile_pct": 59.9,
+        "cum_gain": 0.7436,
+        "lift": 1.241,
+        "response_rate": 0.1883
+      },
+      {
+        "decile_pct": 70.0,
+        "cum_gain": 0.7949,
+        "lift": 1.135,
+        "response_rate": 0.1722
+      },
+      {
+        "decile_pct": 80.0,
+        "cum_gain": 0.8718,
+        "lift": 1.09,
+        "response_rate": 0.1655
+      },
+      {
+        "decile_pct": 90.1,
+        "cum_gain": 0.9487,
+        "lift": 1.053,
+        "response_rate": 0.1598
+      },
+      {
+        "decile_pct": 100.0,
+        "cum_gain": 1.0,
+        "lift": 1.0,
+        "response_rate": 0.1518
+      }
+    ],
+    "leakage_audit": {
+      "excluded_columns": [
+        "Dt_Customer",
+        "ID",
+        "Response",
+        "Year_Birth",
+        "Z_CostContact",
+        "Z_Revenue",
+        "_reference_date",
+        "_tenure_days",
+        "confidence",
+        "segment"
+      ],
+      "prior_history_columns_included_in_primary": [
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5"
+      ],
+      "note": "AcceptedCmp1-5 represent earlier campaigns occurring before the latest Response campaign; we also report `logistic_no_history_ablation` excluding them so reviewers can judge how much lift comes from recency/RFM/demographics alone."
+    }
+  }
+}

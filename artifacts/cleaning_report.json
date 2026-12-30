@@ -1,0 +1,76 @@
+{
+  "raw_rows": 2240,
+  "cleaned_rows": 2054,
+  "dropped_rows": 186,
+  "reference_date": "2014-06-29",
+  "reference_year": 2014,
+  "duplicates_with_id": 0,
+  "duplicates_excl_id": 182,
+  "dropped_duplicates_excl_id": 182,
+  "dropped_bad_birth_year": 3,
+  "dropped_extreme_income": 1,
+  "dropped_negative_income": 0,
+  "dropped_invalid_date": 0,
+  "missing_income_before_impute": 24,
+  "constant_columns_dropped": [
+    "Z_CostContact",
+    "Z_Revenue"
+  ],
+  "education_mapping_applied": {
+    "Graduation": 1029,
+    "Master": 527,
+    "PhD": 449,
+    "Basic": 49
+  },
+  "marital_mapping_applied": {
+    "Partnered": 1314,
+    "Single": 736,
+    "Other": 4
+  },
+  "rare_marital_grouped": [
+    "Other"
+  ],
+  "skewness_raw": {
+    "Income": 0.367,
+    "MntWines": 1.175,
+    "MntFruits": 2.111,
+    "MntMeatProducts": 2.107,
+    "MntFishProducts": 1.931,
+    "MntSweetProducts": 2.15,
+    "MntGoldProds": 1.904
+  },
+  "skewness_log1p": {
+    "Income": -1.295,
+    "MntWines": -0.552,
+    "MntFruits": 0.086,
+    "MntMeatProducts": -0.084,
+    "MntFishProducts": -0.041,
+    "MntSweetProducts": 0.093,
+    "MntGoldProds": -0.345
+  },
+  "optional_columns": {
+    "purchase_cols": [
+      "NumDealsPurchases",
+      "NumWebPurchases",
+      "NumCatalogPurchases",
+      "NumStorePurchases",
+      "NumWebVisitsMonth"
+    ],
+    "campaign_cols": [
+      "AcceptedCmp1",
+      "AcceptedCmp2",
+      "AcceptedCmp3",
+      "AcceptedCmp4",
+      "AcceptedCmp5"
+    ],
+    "has_response": true,
+    "has_complain": true,
+    "z_cols": [
+      "Z_CostContact",
+      "Z_Revenue"
+    ],
+    "is_omnichannel": true,
+    "domain_label": "retail / omnichannel customer data"
+  },
+  "v1_comparison_age_note": "Mean age shifted from 57.1 yrs (v1: 2026 - Year_Birth) to 45.1 yrs (v2: 2014 - Year_Birth)."
+}
