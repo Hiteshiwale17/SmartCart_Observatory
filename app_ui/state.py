@@ -311,6 +311,22 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
         [data-testid="stMetricValue"] {{
             font-variant-numeric: tabular-nums;
         }}
+        div[data-baseweb="input"] > div,
+        div[data-baseweb="base-input"] > input,
+        div[data-testid="stTextInput"] input {{
+            color: {t['text']} !important;
+            -webkit-text-fill-color: {t['text']} !important;
+            caret-color: {t['accent']} !important;
+            background-color: {t['surface']} !important;
+        }}
+        div[data-baseweb="input"] {{
+            border-color: {t['border']} !important;
+            background-color: {t['surface']} !important;
+        }}
+        div[data-testid="stTextInput"] input::placeholder {{
+            color: {t['muted']} !important;
+            -webkit-text-fill-color: {t['muted']} !important;
+        }}
         @media (prefers-reduced-motion: reduce) {{
             *, *::before, *::after {{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }}
         }}
