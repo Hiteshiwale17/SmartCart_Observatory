@@ -121,6 +121,10 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
             color: {t['text']};
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }}
+        .block-container {{
+            padding-top: 2.1rem !important;
+            padding-bottom: 1.5rem !important;
+        }}
         section[data-testid="stSidebar"] {{
             background-color: {t['surface']};
             border-right: 1px solid {t['border']};
@@ -173,11 +177,58 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
         }}
         .obs-kpi-value {{
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.45rem;
+            font-size: 1.32rem;
             font-weight: 700;
             color: {t['text']};
             margin-top: 0.2rem;
             font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }}
+        .obs-topbar {{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 0.25rem 0 0.75rem 0;
+            margin-bottom: 0.55rem;
+            border-bottom: 1px solid {t['border']};
+        }}
+        .obs-brand {{
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }}
+        .obs-brand-mark {{
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, {t['accent']}33, {t['surface_alt']});
+            border: 1px solid {t['accent']}66;
+            color: {t['accent']};
+            font-size: 1.05rem;
+            font-weight: 700;
+        }}
+        .obs-brand-title {{
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: {t['text']};
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }}
+        .obs-brand-sub {{
+            font-size: 0.75rem;
+            color: {t['muted']};
+            margin-top: 1px;
+        }}
+        .obs-brand-tags {{
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
         }}
         .obs-kpi-sub {{
             color: {t['muted']};
@@ -230,6 +281,29 @@ def inject_observatory_css(mode: str = "dark", reduce_motion: bool = False) -> N
             .obs-kpi-value {{ font-size: 1.2rem; }}
         }}
         </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_top_brand_header(mode: str = "dark") -> None:
+    """Render persistent top project title bar across every page."""
+    t = get_theme_tokens(mode)
+    st.markdown(
+        f"""
+        <div class="obs-topbar">
+            <div class="obs-brand">
+                <span class="obs-brand-mark">✦</span>
+                <div>
+                    <div class="obs-brand-title">SmartCart Observatory</div>
+                    <div class="obs-brand-sub">Retail / Omnichannel Customer Intelligence &amp; Trust Lab</div>
+                </div>
+            </div>
+            <div class="obs-brand-tags">
+                <span class="obs-badge" style="border-color:{t['accent']}55; color:{t['accent']};">Historical Snapshot 2012–2014</span>
+                <span class="obs-badge">No API Key Needed</span>
+            </div>
+        </div>
         """,
         unsafe_allow_html=True,
     )

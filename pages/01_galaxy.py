@@ -115,7 +115,7 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    c1, c2, c3, c4 = st.columns([1.4, 1.3, 1.3, 1.2])
+    c1, c2, c3, c4 = st.columns([1.25, 1.35, 1.85, 0.95])
     with c1:
         view_mode = st.radio(
             "Constellation morph",

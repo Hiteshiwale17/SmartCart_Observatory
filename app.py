@@ -18,6 +18,7 @@ from app_ui.state import (  # noqa: E402
     get_theme_mode,
     inject_observatory_css,
     load_metrics,
+    render_top_brand_header,
 )
 
 st.set_page_config(
@@ -29,19 +30,6 @@ st.set_page_config(
 
 
 def _render_sidebar_controls() -> None:
-    st.sidebar.markdown(
-        """
-        <div style="padding:0.2rem 0 0.6rem 0;">
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:1.15rem; font-weight:700; letter-spacing:-0.02em;">
-                ✦ SmartCart Observatory
-            </div>
-            <div style="font-size:0.74rem; color:#8E9AC0; margin-top:2px;">
-                Customer Intelligence & Trust Lab
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
     st.sidebar.divider()
     theme_choice = st.sidebar.toggle(
         "Light observatory theme",
@@ -77,6 +65,7 @@ def _render_sidebar_controls() -> None:
 
 _render_sidebar_controls()
 inject_observatory_css(get_theme_mode(), get_reduce_motion())
+render_top_brand_header(get_theme_mode())
 
 pages = {
     "Explore": [
