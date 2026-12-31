@@ -3,6 +3,7 @@
 **Every customer is a star, every segment is a constellation.**  
 An interactive, honesty-first customer intelligence app built with **Streamlit 1.69.0**, **Custom Components v2**, **scikit-learn**, **SHAP**, and **Plotly** on retail / omnichannel customer data.
 
+**Live Demo:** *(https://smartcartobservatory-uw9mdqjrpfjanvcnisbfy8.streamlit.app/)*
 
 
 ---
