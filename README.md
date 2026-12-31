@@ -3,7 +3,7 @@
 **Every customer is a star, every segment is a constellation.**  
 An interactive, honesty-first customer intelligence app built with **Streamlit 1.69.0**, **Custom Components v2**, **scikit-learn**, **SHAP**, and **Plotly** on retail / omnichannel customer data.
 
-> **Live Demo:** *(Add your Streamlit Community Cloud URL after deploying via [DEPLOY.md](DEPLOY.md). Free-tier apps sleep when idle — click the wake button if prompted.)*
+
 
 ---
 
